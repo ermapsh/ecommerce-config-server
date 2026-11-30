@@ -2,11 +2,6 @@ server:
   port: 9020
   servlet:
     context-path: /orders
-
-eureka:
-  client:
-    service-url:
-      defaultZone: http://localhost:8761/eureka/
       
 spring:
   datasource:
