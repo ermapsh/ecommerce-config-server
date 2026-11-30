@@ -1,1 +1,77 @@
-jwt.dummy = 8080
+server:
+  port: 9020
+  servlet:
+    context-path: /orders
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+      
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/order}
+    username: ${DB_USER:}
+    password: ${DB_PASSWORD:}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    show-sql: true
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+
+resilience4j:
+  retry:
+    configs:
+      default:
+        max-attempts: 3
+        wait-duration: 100ms
+
+    instances:
+      inventoryRetry:
+        base-config: default
+        wait-duration: 200ms
+
+      paymentRetry:
+        base-config: default
+
+      productRetry:
+        base-config: default
+        max-attempts: 5
+
+  ratelimiter:
+    instances:
+      inventoryRateLimiter:
+        limit-refresh-period: 1s
+        limit-for-period: 100
+        timeout-duration: 10ms
+
+  circuitbreaker:
+    instances:
+      inventoryCircuitBreaker:
+        register-health-indicator: true
+        sliding-window-size: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 3
+        sliding-window-type: COUNT_BASED
+        minimum-number-of-calls: 5
+        automatic-transition-from-open-to-half-open-enabled: true
+
+management:
+  health:
+    circuitbreakers:
+      enabled: true
+
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+
+  endpoint:
+    health:
+      show-details: always
