@@ -33,11 +33,6 @@ spring:
 # naming conversion Authentication will work as AuthenticationGatewayFilterFactory
 # - RedirectTo=302, https://maheshmestri.vercel.app # redirection
 
-eureka:
-  client:
-    service-url:
-      defaultZone: http://localhost:8761/eureka/
-
 server:
   port: 8080
 
