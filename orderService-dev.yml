@@ -1,4 +1,4 @@
-env: dev
+env: devv
 
 server:
   port: 9020
